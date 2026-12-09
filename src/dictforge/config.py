@@ -7,6 +7,8 @@ try:
 except ModuleNotFoundError:
     import tomli as tomllib  # type: ignore[no-redef]  # py 3.9–3.10
 
+import tomli_w
+
 DEFAULTS = {
     "default_out_lang": "English",  # changed via `wikidict-kindle init`
     "merge_in_langs": "",  # e.g. "Serbian,Croatian"
@@ -42,20 +44,7 @@ def load_config() -> dict[str, Any]:
 
 
 def save_config(data: dict[str, Any]) -> None:
-    """Persist configuration values to TOML without relying on extra deps."""
-    # minimal TOML writer (no extra deps for writing)
-    dir_ = config_dir()
-    dir_.mkdir(parents=True, exist_ok=True)
-    lines = []
-    for k, v in data.items():
-        if isinstance(v, bool):
-            val = "true" if v else "false"
-        elif isinstance(v, int | float):
-            val = str(v)
-        else:
-            s = str(v).replace("\\", "\\\\").replace('"', '\\"')
-            val = f'"{s}"'
-        lines.append(f"{k} = {val}")  # type: ignore[arg-type]
-    content = "\n".join(lines) + "\n"
-    with config_path().open("w", encoding="utf-8") as f:
-        f.write(content)
+    """Persist configuration values to the TOML config file."""
+    config_dir().mkdir(parents=True, exist_ok=True)
+    with config_path().open("wb") as f:
+        tomli_w.dump(data, f)

@@ -17,6 +17,7 @@ dependencies = [
     "tqdm>=4.66",
     "tomli; python_version < '3.11'",
     "ebook-dictionary-creator",
+    "tomli-w>=1.2.0",
 ]
 [[project.authors]]
 name = "Andrey Sorokin"
